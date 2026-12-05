@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Hay otra tabla periódica? · Alejandro Vázquez</title>
+<meta name="description" content="96 elementos ordenados solo por 20 propiedades medidas: qué tanto de la tabla periódica está en los elementos y qué tanto en la manera de dibujarlos.">
+<meta name="author" content="Alejandro Vázquez">
+<meta property="og:type" content="article">
+<meta property="og:title" content="¿Hay otra tabla periódica?">
+<meta property="og:description" content="96 elementos ordenados solo por 20 propiedades medidas: qué tanto de la tabla periódica está en los elementos y qué tanto en la manera de dibujarlos.">
+<meta property="og:url" content="https://alex-vazquez73.github.io/tabla-periodica/">
+<meta property="og:image" content="https://alex-vazquez73.github.io/tabla-periodica/figuras/fig01_tabla_pintada_por_datos.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#fdfcfa;--fg:#1d1d1b;--fg2:#5c5c58;--line:#e6e3dc;--card:#f4f1ea;--acc:#1f6fd1;--quote:#eef4fc}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#e9e7e2;--fg2:#a9a7a1;--line:#2f2f2d;--card:#1f1f1e;--acc:#6aa8f0;--quote:#1c2633}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:19px;line-height:1.72}
+.envoltura{max-width:760px;margin:0 auto;padding:0 22px}
+header.portada{padding:64px 0 18px}
+header.portada h1{font-size:44px;line-height:1.12;margin:0 0 10px;font-weight:500;letter-spacing:-.01em}
+header.portada .sub{font-size:22px;color:var(--fg2);margin:0 0 14px;line-height:1.4}
+header.portada .autor{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;color:var(--fg2)}
+.cta{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px 18px;margin:22px 0 8px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15.5px}
+.cta a.boton{background:var(--fg);color:var(--bg);text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:600;white-space:nowrap}
+nav.indice{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0 10px;padding:6px 0}
+nav.indice summary{cursor:pointer;padding:8px 0;color:var(--fg2)}
+nav.indice ol{margin:4px 0 12px;padding-left:22px}
+nav.indice a{color:var(--fg);text-decoration:none}
+nav.indice a:hover{color:var(--acc)}
+article h2{font-size:30px;line-height:1.2;font-weight:500;margin:64px 0 14px;padding-top:12px;border-top:1px solid var(--line)}
+article h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:20px;font-weight:600;margin:38px 0 8px}
+article h4{font-size:20px;color:var(--fg2);font-weight:400;font-style:italic;margin:0 0 20px}
+article a{color:var(--acc)}
+article p{margin:0 0 18px}
+article strong{font-weight:700}
+article ul,article ol{padding-left:24px;margin:0 0 18px}
+article li{margin:0 0 8px}
+article blockquote{margin:6px 0 26px;padding:12px 18px;background:var(--quote);border-left:4px solid var(--acc);border-radius:0 10px 10px 0;font-size:18px}
+article blockquote p{margin:0}
+article hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+figure{margin:28px -40px 30px}
+@media (max-width:860px){figure{margin:24px 0}}
+figure img{width:100%;height:auto;display:block;background:#fff;border-radius:8px;border:1px solid var(--line)}
+figcaption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;color:var(--fg2);margin:8px 40px 0;line-height:1.5}
+@media (max-width:860px){figcaption{margin:8px 0 0}}
+.tabla{overflow-x:auto;margin:0 0 22px}
+table{border-collapse:collapse;width:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14.5px;line-height:1.5}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--card)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--card);padding:1px 5px;border-radius:4px}
+footer{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;color:var(--fg2);border-top:1px solid var(--line);margin:56px 0 0;padding:20px 0 60px}
+@media (max-width:560px){body{font-size:17.5px}header.portada h1{font-size:34px}header.portada .sub{font-size:19px}article h2{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="envoltura">
+<header class="portada">
+  <h1>¿Hay otra tabla periódica?</h1>
+  <p class="sub">Lo que dicen 20 propiedades de 96 elementos cuando se les deja hablar solas</p>
+  <p class="autor">Alejandro Vázquez — diciembre de 2026</p>
+</header>
+<div class="cta"><span>Toca cualquier elemento y mira quiénes son sus parientes reales.</span><a class="boton" href="mapa/">Abrir el mapa interactivo →</a></div>
+<nav class="indice" aria-label="Contenido"><details><summary>Contenido</summary><ol><li><a href="#resumen">Resumen</a></li><li><a href="#como-leer-este-ensayo">Cómo leer este ensayo</a></li><li><a href="#capitulo-i-la-pregunta">Capítulo I. La pregunta</a></li><li><a href="#capitulo-ii-los-datos">Capítulo II. Los datos</a></li><li><a href="#capitulo-iii-cuantas-dimensiones-tiene-la-quimica">Capítulo III. ¿Cuántas dimensiones tiene la química?</a></li><li><a href="#capitulo-iv-la-periodicidad-sin-mecanica-cuantica">Capítulo IV. La periodicidad sin mecánica cuántica</a></li><li><a href="#capitulo-v-el-mapa-que-dibujan-los-datos">Capítulo V. El mapa que dibujan los datos</a></li><li><a href="#capitulo-vi-los-datos-como-arbitro-de-las-viejas-polemicas">Capítulo VI. Los datos como árbitro de las viejas polémicas</a></li><li><a href="#capitulo-vii-examen-a-las-tablas">Capítulo VII. Examen a las tablas</a></li><li><a href="#capitulo-viii-otras-relaciones-escondidas">Capítulo VIII. Otras relaciones escondidas</a></li><li><a href="#capitulo-ix-lo-que-la-cuadricula-no-puede-ver">Capítulo IX. Lo que la cuadrícula no puede ver</a></li><li><a href="#capitulo-x-coda-parecidos-de-familia">Capítulo X. Coda: parecidos de familia</a></li><li><a href="#limitaciones">Limitaciones</a></li><li><a href="#apendice-las-herramientas-en-palabras-sencillas">Apéndice: las herramientas, en palabras sencillas</a></li><li><a href="#como-reproducirlo">Cómo reproducirlo</a></li><li><a href="#referencias">Referencias</a></li></ol></details></nav>
+<article>
+<h2 id="resumen">Resumen</h2>
+<p><em>La tabla periódica es quizá la imagen más famosa de la ciencia. Cuelga en todos los salones de química y casi nadie se pregunta si podría ser de otra manera. Este ensayo hace esa pregunta con datos. Toma 20 propiedades medidas de los elementos, del hidrógeno al curio, y le esconde al análisis justo lo que define a la tabla: el lugar de cada elemento. Después deja que la estadística ordene a los elementos por su cuenta y compara lo que sale con la tabla de Mendeleev y con otras tablas que se han propuesto a lo largo de 150 años.</em></p>
+<p><strong>La pregunta.</strong> Si nadie nos hubiera enseñado la tabla periódica, ¿los datos la redescubrirían? Y si no, ¿qué dibujarían en su lugar?</p>
+<p><strong>La respuesta corta.</strong> Los datos redescubren la <em>periodicidad</em>, el hecho de que las propiedades se repiten a intervalos, pero no la <em>tabla</em>, la cuadrícula de 18 columnas. La periodicidad es un hecho de la naturaleza. La cuadrícula es una decisión de diseño: muy buena, pero ni la única posible ni la mejor en todo.</p>
+<p><strong>Lo que encontré:</strong></p>
+<ol>
+<li><strong>La química vive en unas tres dimensiones.</strong> Las 20 propiedades cuentan en realidad tres historias: qué tan fuerte sujeta cada átomo a sus electrones, qué tan pegados están sus átomos en el sólido y de cuántas maneras puede combinarse. Una tabla en papel tiene dos dimensiones, así que siempre deforma algo.</li>
+<li><strong>La periodicidad aparece sola.</strong> Sin saber nada de electrones, los datos descubren que cada elemento se parece más a los que están 8, 18 y 32 lugares adelante en la lista. Son los mismos números que predice la mecánica cuántica.</li>
+<li><strong>Las filas de la tabla no son familias naturales.</strong> Cuando se agrupa a los elementos solo por sus propiedades, aparecen familias químicas reconocibles, pero casi ningún parecido con los periodos (las filas).</li>
+<li><strong>La tabla mezcla dos maneras de parecerse.</strong> En la mayor parte de la tabla, el pariente más cercano de un elemento está arriba o abajo. En las tierras raras está a los lados. Por eso los lantánidos viven exiliados en una nota al pie.</li>
+<li><strong>Los datos funcionan como árbitro.</strong> En las polémicas clásicas dicen que el helio va con el neón, que el itrio se parece más al lutecio que al lantano y que la vieja costumbre de poner al uranio debajo del tungsteno no estaba tan equivocada.</li>
+<li><strong>Una línea funciona casi tan bien como una tabla.</strong> Si se califica a cada tabla por cuántos parentescos reales conserva, la tabla actual, la tabla «cuántica» de Charles Janet y dos ordenamientos de una sola dimensión quedan empatados, entre 62% y 64%. Un mapa construido con los propios datos llega al 83%.</li>
+<li><strong>Las relaciones «secundarias» corren suertes distintas.</strong> Algunas que los químicos conocen de memoria se confirman (los «gemelos» circonio y hafnio, el «salto de caballo» indio–bismuto) y otras casi desaparecen (el parentesco entre cloro y manganeso).</li>
+<li><strong>Debajo de la tabla química hay otra tabla, la del núcleo.</strong> Los elementos de número atómico par tienen en promedio cuatro veces más isótopos estables que los impares, y ninguna propiedad química se entera.</li>
+</ol>
+<p><strong>La conclusión.</strong> No hay <em>una</em> tabla periódica verdadera. Hay un sistema periódico, que es una red de relaciones de orden y de parecido, y muchas tablas posibles, que son como sus sombras. La de Mendeleev es una sombra extraordinariamente bien elegida, porque es regular y por eso permite predecir. Pero es una elección, no un descubrimiento.</p>
+<h2 id="como-leer-este-ensayo">Cómo leer este ensayo</h2>
+<p>Cada capítulo empieza con su idea central en una frase, para quien quiera leer en diagonal. Los términos técnicos se explican la primera vez que aparecen, y el <strong>apéndice</strong> al final reúne todas las herramientas estadísticas en palabras sencillas. Todas las cifras salen de un código que cualquiera puede volver a correr. Y si se prefiere explorar antes de leer, el <strong>mapa interactivo</strong> permite tocar cualquier elemento y ver a sus parientes más cercanos.</p>
+<figure><img src="figuras/fig01_tabla_pintada_por_datos.png" alt="Figura 1. La tabla periódica de siempre, coloreada con las ocho familias que encontró el algoritmo usando solo las 20 propiedades, sin ver la tabla. En blanco, los elementos sin datos suficientes." loading="lazy"><figcaption>Figura 1. La tabla periódica de siempre, coloreada con las ocho familias que encontró el algoritmo usando solo las 20 propiedades, sin ver la tabla. En blanco, los elementos sin datos suficientes.</figcaption></figure>
+
+<h2 id="capitulo-i-la-pregunta">Capítulo I. La pregunta</h2>
+<blockquote>
+<p><strong>En una frase:</strong> la tabla periódica es un dibujo de algo más profundo, y la pregunta es cuánto del dibujo está en los elementos y cuánto en la mano que dibuja.</p>
+</blockquote>
+<p>En 1869 Dmitri Mendeleev ordenó los 63 elementos conocidos por su peso atómico y los acomodó en columnas de parecido químico. Donde la secuencia no cuadraba, hizo dos cosas que ningún clasificador se había atrevido a hacer: dejó huecos y corrigió pesos atómicos. Predijo con detalle tres elementos que nadie había visto y les puso nombres provisionales con el prefijo sánscrito <em>eka</em> («uno»: el que sigue, un lugar más allá): eka-aluminio, eka-boro y eka-silicio. En menos de veinte años aparecieron el galio (1875), el escandio (1879) y el germanio (1886), con propiedades muy parecidas a las anunciadas. Desde entonces la tabla periódica tiene algo de profecía cumplida.</p>
+<p>Pero Mendeleev no fue el único ni el primero. Siete años antes, el geólogo francés Alexandre-Émile Béguyer de Chancourtois enrolló la lista de elementos en una hélice sobre un cilindro. El inglés John Newlands habló de «octavas» en 1865, como en la escala musical, y el alemán Lothar Meyer publicó curvas de volumen atómico casi al mismo tiempo que Mendeleev. Después vinieron cientos de variantes: espirales, pirámides, flores en tres dimensiones, tablas en escalón. Edward Mazurs catalogó más de 700 en su historia de las representaciones del sistema periódico (1957, ampliada en 1974), y la cuenta no se ha detenido.</p>
+<p>Ante tanta variedad, conviene separar dos cosas que solemos confundir. El <strong>sistema periódico</strong> es la estructura abstracta: qué elementos van antes que otros y cuáles se parecen entre sí. La <strong>tabla periódica</strong> es un dibujo de esa estructura en el papel, casi siempre en dos dimensiones. Los químicos Wilmer Leal y Guillermo Restrepo formalizaron la diferencia en 2019. Para ellos el sistema es un <em>hipergrafo ordenado</em>: una red en la que cada conexión puede unir a varios elementos a la vez (todos los que se parecen en algo) y en la que además hay un orden (quién va antes de quién). Cada tabla es una manera de aplanar esa red sobre una hoja.</p>
+<p>Con esa distinción, la pregunta del título se vuelve más precisa. No se trata de inventar «otra tabla» por gusto estético: eso ya se hizo 700 veces. Se trata de saber cuánto de la tabla que conocemos está <strong>en los elementos</strong> y cuánto está <strong>en la manera de dibujarlos</strong>. Para averiguarlo, el experimento de este ensayo es simple de enunciar: le quito al análisis todo lo que sabe de la tabla y veo qué reconstruye por su cuenta.</p>
+
+<h2 id="capitulo-ii-los-datos">Capítulo II. Los datos</h2>
+<blockquote>
+<p><strong>En una frase:</strong> cada elemento queda descrito por 20 números medidos en el laboratorio, y el análisis nunca se entera de en qué casilla de la tabla vive.</p>
+</blockquote>
+<h3 id="de-donde-salen-los-datos">De dónde salen los datos</h3>
+<p>Los datos vienen de <code>mendeleev</code>, una biblioteca pública para el lenguaje de programación Python que reúne en una sola base las tablas de referencia que usan los químicos: las energías de ionización del Instituto Nacional de Estándares y Tecnología de Estados Unidos (NIST), los radios covalentes de Pyykkö y Atsumi, los radios atómicos de Rahm, Hoffmann y Ashcroft, las polarizabilidades de Schwerdtfeger y Nagle, la electronegatividad de Allen y las propiedades térmicas habituales de los manuales.</p>
+<p>Trabajo con los <strong>96 elementos del hidrógeno (número atómico 1) al curio (número atómico 96)</strong>. Más allá del curio casi no hay propiedades medidas: los elementos más pesados se fabrican átomo por átomo en aceleradores, viven segundos o milésimas de segundo, y su lugar en la tabla es en buena parte una extrapolación teórica. Esa frontera ya es un hallazgo: la parte de la tabla que de verdad se sostiene en mediciones termina en la fila de los actínidos.</p>
+<h3 id="las-20-propiedades">Las 20 propiedades</h3>
+<p>Las propiedades se agrupan en tres familias según qué describen: el átomo solo, el átomo cuando se enlaza con otros, o el elemento como material que se puede tocar. Los tres cuadros siguientes explican cada una en palabras sencillas.</p>
+<p><strong>El átomo aislado (9 propiedades).</strong> Describen a un átomo solo, flotando en el vacío, sin vecinos.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Qué mide, en palabras sencillas</th>
+<th>Unidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1ª energía de ionización</td>
+<td>Cuánta energía cuesta arrancarle al átomo su electrón más suelto. Mide qué tan fuerte lo sujeta: es altísima en los gases nobles y muy baja en los alcalinos.</td>
+<td>eV</td>
+</tr>
+<tr>
+<td>2ª energía de ionización</td>
+<td>Lo mismo, pero para un segundo electrón, cuando el átomo ya perdió uno.</td>
+<td>eV</td>
+</tr>
+<tr>
+<td>3ª energía de ionización</td>
+<td>Lo mismo para un tercer electrón. Los saltos bruscos entre la 1ª, la 2ª y la 3ª delatan cuántos electrones está dispuesto a soltar el átomo.</td>
+<td>eV</td>
+</tr>
+<tr>
+<td>Afinidad electrónica</td>
+<td>La energía que se libera cuando el átomo atrapa un electrón de más. Es grande en los halógenos, a los que «les falta uno», y cero en los gases nobles, que no lo quieren.</td>
+<td>eV</td>
+</tr>
+<tr>
+<td>Electronegatividad de Allen</td>
+<td>La energía promedio de los electrones externos del átomo aislado. Es la versión «de física» de la electronegatividad: mide la avidez por electrones sin necesidad de un enlace.</td>
+<td>eV</td>
+</tr>
+<tr>
+<td>Polarizabilidad</td>
+<td>Qué tan fácil se deforma la nube de electrones cuando se le acerca una carga eléctrica. Los átomos grandes y «blandos», como el cesio, se deforman mucho; los pequeños y duros, como el helio, casi nada.</td>
+<td>unidades atómicas</td>
+</tr>
+<tr>
+<td>Radio atómico (Rahm)</td>
+<td>El tamaño del átomo solo, medido hasta donde su nube de electrones se vuelve casi nula. Es su tamaño «en reposo».</td>
+<td>pm</td>
+</tr>
+<tr>
+<td>Radio covalente</td>
+<td>La mitad de la distancia entre dos átomos iguales unidos por un enlace. Es su tamaño «de trabajo».</td>
+<td>pm</td>
+</tr>
+<tr>
+<td>Radio de van der Waals</td>
+<td>Qué tan cerca pueden llegar dos átomos que no se enlazan antes de empezar a repelerse. Es su «espacio personal».</td>
+<td>pm</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El enlace químico (4 propiedades).</strong> Describen cómo se comporta el átomo cuando se combina con otros.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Qué mide, en palabras sencillas</th>
+<th>Unidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electronegatividad de Pauling</td>
+<td>Qué tanto jala un átomo hacia sí los electrones que comparte en un enlace. El flúor es el más ávido (cerca de 4); el cesio y el francio, los menos (cerca de 0.7).</td>
+<td>sin unidad</td>
+</tr>
+<tr>
+<td>Estado de oxidación máximo</td>
+<td>El mayor número de electrones que el elemento cede o comparte en sus compuestos comunes. El manganeso llega a +7; el sodio, solo a +1.</td>
+<td>número</td>
+</tr>
+<tr>
+<td>Estado de oxidación mínimo</td>
+<td>El valor más bajo que alcanza. En los no metales es negativo, porque ganan electrones: el cloro llega a −1 y el nitrógeno a −3. En casi todos los metales es positivo.</td>
+<td>número</td>
+</tr>
+<tr>
+<td>Número de estados de oxidación</td>
+<td>Cuántas «caras» químicas distintas muestra el elemento en sus compuestos comunes. El hierro aparece como +2 y como +3; el sodio, solo como +1.</td>
+<td>número</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El material (7 propiedades).</strong> Describen al elemento como sustancia, en grandes cantidades de átomos pegados entre sí.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Qué mide, en palabras sencillas</th>
+<th>Unidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Punto de fusión</td>
+<td>La temperatura a la que el sólido se vuelve líquido, a presión normal. El mercurio funde a 234 K (−39 °C); el tungsteno, a 3,695 K.</td>
+<td>K</td>
+</tr>
+<tr>
+<td>Punto de ebullición</td>
+<td>La temperatura a la que el líquido hierve y se vuelve gas.</td>
+<td>K</td>
+</tr>
+<tr>
+<td>Entalpía de fusión</td>
+<td>La energía que cuesta fundir un mol del sólido.</td>
+<td>kJ/mol</td>
+</tr>
+<tr>
+<td>Entalpía de vaporización</td>
+<td>La energía que cuesta evaporar un mol del líquido. Siempre es mayor que la de fusión, porque evaporar exige separar del todo a los átomos.</td>
+<td>kJ/mol</td>
+</tr>
+<tr>
+<td>Entalpía de atomización</td>
+<td>La energía que cuesta desarmar el elemento en átomos sueltos. Es la medida más directa de qué tan pegados están sus átomos entre sí.</td>
+<td>kJ/mol</td>
+</tr>
+<tr>
+<td>Densidad</td>
+<td>Cuánta masa cabe en un volumen. El osmio es el más denso (22.6 g/cm³); el hidrógeno gaseoso, casi nada.</td>
+<td>g/cm³</td>
+</tr>
+<tr>
+<td>Conductividad térmica</td>
+<td>Qué tan bien conduce el calor. La plata y el cobre son excelentes; el azufre es casi un aislante.</td>
+<td>W/(m·K)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Unidades: eV = electronvoltio, la energía típica de un electrón en un átomo; pm = picómetro, la billonésima parte de un metro (un átomo mide entre 30 y 350 pm); K = kelvin, que es la temperatura en grados Celsius más 273; kJ/mol = kilojoules por cada mol, es decir, por cada 6 × 10²³ átomos.</em></p>
+<h3 id="cuatro-decisiones-antes-de-empezar">Cuatro decisiones antes de empezar</h3>
+<p><strong>Primera: esconder las respuestas.</strong> El número atómico, el grupo, el periodo y el bloque <em>no</em> entran al análisis. Solo se usan al final, para calificar. Si la tabla periódica es un hecho natural, debería aparecer sin que se la pidamos.</p>
+<p>¿Por qué esas cuatro y no otras? Porque no son propiedades del elemento, sino <strong>las coordenadas de la tabla</strong>: su dirección en el mapa. El periodo es la fila, el grupo la columna, el bloque la región, y el número atómico el orden de lectura. Dárselas al algoritmo sería como pedirle que redescubra el plano de una ciudad dándole las direcciones de todas las casas. Por la misma razón dejé fuera otras dos cosas que no son coordenadas pero las copian. El <strong>peso atómico</strong> sigue al número atómico casi al pie de la letra (su correlación es de 0.999), así que incluirlo sería meter el número atómico por la puerta de atrás; la ironía es que fue el criterio con el que Mendeleev ordenó su tabla. Y la <strong>configuración electrónica</strong> (cómo se acomodan los electrones en capas) es la <em>explicación</em> cuántica de la tabla: el número de electrones de la capa externa es prácticamente el grupo. Usarla sería darle al análisis la respuesta y la teoría al mismo tiempo.</p>
+<p>El criterio, entonces, separa tres cosas: <em>dónde pusimos al elemento</em> (las coordenadas), <em>por qué creemos que está ahí</em> (la teoría cuántica) y <em>lo que el elemento hace</em> (lo que se mide en el laboratorio). Las dos primeras quedan fuera; solo entra la tercera.</p>
+<p>Queda un caso fronterizo que conviene decir en voz alta. Los <strong>estados de oxidación</strong> son una medición legítima del comportamiento químico, pero en muchos elementos el estado máximo coincide con el número de grupo de la numeración antigua, del I al VIII (el cloro, en el grupo VII, llega a +7): por ahí podría colarse la columna de la tabla. Para comprobar que las conclusiones no dependen de eso, repetí todo el análisis sin los tres estados de oxidación y, en otra versión, también sin la afinidad electrónica. Las conclusiones principales no cambian: la periodicidad sigue apareciendo en 8, 18 y 32, el parecido con las filas de la tabla sigue siendo casi nulo, y las tablas que salen mejor calificadas en el capítulo VII siguen empatadas, entre 60% y 65%. La periodicidad no entró de contrabando por la valencia.</p>
+<p><strong>Segunda: poner todas las propiedades en la misma moneda.</strong> Una energía de ionización se mide en electronvoltios y una densidad en gramos por centímetro cúbico; compararlas directamente es como sumar pesos y dólares. Por eso cada propiedad se <strong>estandariza</strong>: se le resta su promedio y se divide entre su desviación estándar (una medida de cuánto varía de un elemento a otro). Así todas quedan en la misma escala: un valor de +2 significa «muy por encima del elemento típico» y uno de −2, «muy por debajo», sea la propiedad que sea.</p>
+<p>Antes de eso, las propiedades muy disparejas se pasan a <strong>logaritmo</strong>, que es una manera de comparar por órdenes de magnitud. La densidad es el mejor ejemplo: el osmio es casi 300,000 veces más denso que el hidrógeno gaseoso. En una escala normal, todos los gases se verían como un cero idéntico y solo contarían los metales pesados; en escala logarítmica, importa que algo sea diez veces mayor que otro, no la diferencia absoluta, y los gases recuperan su individualidad. Lo mismo se hizo con las temperaturas, las entalpías, la conductividad y la polarizabilidad.</p>
+<p><strong>Tercera: tratar los huecos con honestidad.</strong> De las 1,920 casillas de la matriz (96 elementos por 20 propiedades) falta el 7.4%, sobre todo en los lantánidos y actínidos, que son difíciles de medir. Cada hueco se rellena con la técnica de los <strong>vecinos más cercanos</strong>: el valor que le falta a un elemento se estima con los cinco elementos que más se le parecen en las propiedades que sí tiene. Es como estimar la calificación faltante de un alumno con las de los cinco compañeros cuyo historial es más parecido al suyo. Lo importante es que el relleno <strong>nunca</strong> usa el número atómico. Un detalle técnico: los elementos que no aceptan un electrón extra de forma estable (los gases nobles, el magnesio, el zinc, el cadmio, el mercurio, el manganeso) reciben afinidad electrónica cero.</p>
+<p><strong>Cuarta: revisar la fuente.</strong> Al revisar los valores encontré tres errores en la base de datos y los corregí antes de todo lo demás. El potasio tenía invertidas sus entalpías de fusión y de vaporización (102.5 y 2.33 kJ/mol), algo físicamente imposible, porque evaporar siempre cuesta más que fundir: dejé 2.33 como entalpía de fusión y traté la de vaporización como dato faltante. El estaño tomaba como «punto de fusión» la temperatura a la que el estaño gris se convierte en estaño blanco (286 K) en lugar de su fusión real (505 K). Y el fósforo usaba el fósforo rojo en lugar del blanco, que es su forma de referencia. Ninguna corrección cambia las conclusiones, pero varias cifras se movieron en el primer decimal.</p>
+<p>Con eso, cada elemento queda convertido en una ficha de 20 números, o, dicho de forma geométrica, en un punto en un espacio de 20 dimensiones. Dos elementos se «parecen» si sus puntos están cerca. La distancia se mide con la regla de Pitágoras extendida: se toma la diferencia en cada propiedad, se eleva al cuadrado, se suman las 20 y se saca raíz. Todo lo que sigue es geometría de esa nube de 96 puntos.</p>
+
+<h2 id="capitulo-iii-cuantas-dimensiones-tiene-la-quimica">Capítulo III. ¿Cuántas dimensiones tiene la química?</h2>
+<blockquote>
+<p><strong>En una frase:</strong> las 20 propiedades cuentan en realidad unas tres historias, y por eso ninguna tabla de dos dimensiones puede ser perfecta.</p>
+</blockquote>
+<h3 id="paso-1-las-propiedades-vienen-en-familias">Paso 1: las propiedades vienen en familias</h3>
+<p>La primera sorpresa es que las 20 propiedades no son 20 informaciones independientes. Para verlo uso la <strong>correlación de Spearman</strong>, que mide si dos propiedades suben y bajan juntas de un elemento a otro: vale +1 si siempre van juntas, −1 si siempre van al revés y 0 si no tienen relación. La figura 2 muestra las correlaciones de todas contra todas, con las propiedades parecidas acomodadas una junto a otra. Aparecen tres familias que se mueven juntas:</p>
+<ul>
+<li><strong>Agarre electrónico contra tamaño.</strong> Las energías de ionización y las electronegatividades suben cuando los radios y la polarizabilidad bajan. Un átomo pequeño sujeta con fuerza a sus electrones; uno grande los suelta con facilidad.</li>
+<li><strong>Cohesión.</strong> Los puntos de fusión y de ebullición, las entalpías y la densidad dicen, con distintas palabras, qué tan fuerte se pegan los átomos entre sí en el sólido.</li>
+<li><strong>Versatilidad de valencia.</strong> Los estados de oxidación y la afinidad electrónica describen de cuántas maneras puede combinarse un elemento.</li>
+</ul>
+<figure><img src="figuras/fig02_correlaciones_propiedades.png" alt="Figura 2. Correlaciones entre las 20 propiedades. Rojo: suben y bajan juntas. Azul: cuando una sube, la otra baja. Las propiedades están ordenadas para que las parecidas queden juntas." loading="lazy"><figcaption>Figura 2. Correlaciones entre las 20 propiedades. Rojo: suben y bajan juntas. Azul: cuando una sube, la otra baja. Las propiedades están ordenadas para que las parecidas queden juntas.</figcaption></figure>
+<h3 id="paso-2-la-sombra-mas-informativa">Paso 2: la sombra más informativa</h3>
+<p>El <strong>análisis de componentes principales</strong> (PCA, por sus siglas en inglés) responde una pregunta muy concreta. Imagina la nube de 96 puntos flotando en sus 20 dimensiones y que tienes que fotografiarla desde un solo ángulo. ¿Desde dónde se vería más extendida, con los puntos menos encimados? Ese ángulo es el primer componente. El segundo es el mejor ángulo perpendicular al primero, y así sucesivamente. Cada componente es un eje nuevo que combina varias propiedades originales.</p>
+<p>La pregunta clave es cuánta de la diferencia total entre elementos captura cada eje (los estadísticos lo llaman <em>varianza explicada</em>). El primero solo captura el <strong>53.3%</strong>. Los tres primeros juntos llegan al <strong>78.3%</strong> y los cuatro primeros al <strong>84.7%</strong> (figura 3). Es decir: con tres ejes bien elegidos se cuentan tres cuartas partes de la historia.</p>
+<figure><img src="figuras/fig03_varianza_explicada.png" alt="Figura 3. Qué parte de las diferencias entre elementos captura cada eje del PCA (barras) y cuánto acumulan juntos (línea)." loading="lazy"><figcaption>Figura 3. Qué parte de las diferencias entre elementos captura cada eje del PCA (barras) y cuánto acumulan juntos (línea).</figcaption></figure>
+<p>Hay una manera más fina de decir lo mismo: estimar la <strong>dimensión intrínseca</strong> de la nube. Una hoja de papel arrugada ocupa espacio en tres dimensiones, pero sigue siendo una hoja: sobre ella solo se puede caminar en dos direcciones. Del mismo modo, los 96 puntos ocupan 20 ejes, pero podrían vivir sobre una «hoja» de menos dimensiones. Dos estimaciones independientes coinciden. Una, el índice de participación, cuenta cuántos ejes pesan de verdad y da <strong>3.08</strong>. La otra, llamada TwoNN, mira cómo crece la distancia del primer vecino al segundo vecino de cada punto (no crece igual en una línea, en un plano o en un volumen) y da <strong>3.36</strong>. La química de estos 96 elementos vive, en esencia, en unas tres dimensiones.</p>
+<p>Los tres ejes tienen lectura química. El primero opone a los elementos que sujetan sus electrones con fuerza (los no metales) contra los grandes, deformables y cohesivos (los metales): es, en esencia, el eje <strong>no metal–metal</strong>. El segundo premia los estados de oxidación altos y la cohesión, y castiga el tamaño: separa a los metales duros y difíciles de fundir, como el tungsteno, de los alcalinos blandos, como el cesio. El tercero captura la versatilidad de valencia.</p>
+<p>La consecuencia es incómoda para cualquier tabla de papel. <strong>Los elementos viven en un espacio de unas tres dimensiones, y una tabla tiene dos.</strong> Dibujar la química en un plano es como dibujar el globo terráqueo en un mapa: se puede hacer, y se hace muy bien, pero algo se deforma siempre. La proyección de Mercator conserva los ángulos y agranda Groenlandia; la de Peters conserva las áreas y estira los continentes. Cada tabla periódica es una proyección que elige qué conservar.</p>
+
+<h2 id="capitulo-iv-la-periodicidad-sin-mecanica-cuantica">Capítulo IV. La periodicidad sin mecánica cuántica</h2>
+<blockquote>
+<p><strong>En una frase:</strong> sin saber nada de electrones, los datos descubren que cada elemento se parece más a los que están 8, 18 y 32 lugares adelante, los mismos números que predice la física cuántica.</p>
+</blockquote>
+<h3 id="paso-3-el-espectro-de-recurrencia">Paso 3: el espectro de recurrencia</h3>
+<p>Si las propiedades se repiten a lo largo de la lista de elementos, un elemento debería parecerse más a ciertos elementos «adelante» que a otros. Un ejemplo: el sodio (número 11) se parece mucho al potasio (número 19), que está 8 lugares adelante. ¿Pasa lo mismo con todos los elementos, y con qué saltos?</p>
+<p>Para medirlo tomo todos los pares de elementos separados por L lugares (el elemento número Z y el número Z + L), calculo su distancia en el espacio de las 20 propiedades y saco el promedio. Repito para L = 1, 2, 3… hasta 40. Si no hubiera periodicidad, la curva solo subiría: entre más lejos en la lista, menos parecido. Pero la curva baja en tres puntos muy precisos (figura 4): en <strong>L = 8</strong> (diferencia promedio de 4.67, contra 4.95 y 5.08 a los lados), en <strong>L = 18</strong> (3.93, el mínimo más profundo) y en <strong>L = 32</strong> (4.83, contra 5.21 y 5.00). Hay también dos mínimos más débiles, en L = 26 y L = 36, que son combinaciones de los anteriores (8 + 18 y 18 + 18): saltos de dos filas a la vez, como los armónicos de una cuerda de guitarra.</p>
+<figure><img src="figuras/fig04_espectro_recurrencia.png" alt="Figura 4. Diferencia promedio entre cada elemento y el que está L lugares adelante en la lista. Los valles marcan los saltos a los que los elementos vuelven a parecerse." loading="lazy"><figcaption>Figura 4. Diferencia promedio entre cada elemento y el que está L lugares adelante en la lista. Los valles marcan los saltos a los que los elementos vuelven a parecerse.</figcaption></figure>
+<p>Los números 8, 18 y 32 no son cualesquiera. Son <strong>2·2², 2·3² y 2·4²</strong>, la capacidad de las capas de electrones que predice la mecánica cuántica. Una imagen ayuda: los electrones de un átomo se acomodan como el público en un estadio, por niveles. El nivel n tiene n secciones; la primera sección de cualquier nivel tiene 1 lugar doble, la segunda 3, la tercera 5 y la cuarta 7. En cada lugar caben exactamente dos electrones, con espín opuesto (una propiedad que suele imaginarse como girar en sentidos contrarios): es el principio de exclusión de Pauli, que prohíbe que dos electrones ocupen exactamente el mismo estado. Sumando, el nivel 1 admite 2 electrones, el nivel 2 admite 8, el nivel 3 admite 18 y el nivel 4 admite 32. La fórmula general es 2n².</p>
+<p>Los niveles no se llenan en orden estricto: a veces a un electrón le conviene ocupar una sección del nivel siguiente antes de que se termine el anterior. Ese orden de llenado se conoce como regla de Madelung, y explica por qué las filas de la tabla miden 2, 8, 8, 18, 18, 32 y 32 elementos: cada número, salvo el primero, aparece dos veces.</p>
+<p>Lo notable es que nada de esto entró al análisis. Las 20 propiedades son mediciones de laboratorio, muchas de ellas de sólidos y líquidos: temperaturas de fusión, calores de evaporación, densidades. Y aun así contienen, codificada, la aritmética del principio de Pauli. El valle más profundo, en 18, tiene una explicación sencilla: las filas 4 y 5 miden 18 cada una, de modo que casi todos los pares «elemento y el que tiene abajo» entre esas dos filas están separados exactamente por 18 lugares.</p>
+<p>Este resultado explica, de paso, por qué fracasó la primera tabla de la historia. La hélice de Chancourtois enrollaba los elementos sobre un cilindro de diámetro fijo, como un resorte. Pero un resorte así solo funciona si la repetición ocurre siempre cada tantos lugares, y en la naturaleza los retornos crecen de 2 a 32. La figura 4 es, en cierto modo, la radiografía de ese problema.</p>
+
+<h2 id="capitulo-v-el-mapa-que-dibujan-los-datos">Capítulo V. El mapa que dibujan los datos</h2>
+<blockquote>
+<p><strong>En una frase:</strong> cuando se agrupa a los elementos solo por sus propiedades, aparecen familias químicas reconocibles pero no las filas de la tabla, y el parentesco cambia de dirección según la región de la tabla.</p>
+</blockquote>
+<h3 id="paso-4-agrupar-sin-etiquetas">Paso 4: agrupar sin etiquetas</h3>
+<p>El siguiente paso es pedirle a un algoritmo que forme familias de elementos usando solo sus propiedades. Uso el <strong>agrupamiento jerárquico de Ward</strong>, que trabaja como alguien que acomoda calcetines sin etiquetas: primero junta los dos más parecidos, luego los siguientes más parecidos, y así sucesivamente, siempre eligiendo la unión que menos revuelve cada montón, hasta quedarse con el número de montones que se le pidió.</p>
+<p>Después comparo esos montones con las clasificaciones clásicas. Para eso uso el <strong>índice de Rand ajustado</strong>, un índice de coincidencia que compara dos maneras de repartir los mismos objetos: vale 0 cuando la coincidencia es la que daría el azar y 1 cuando las dos maneras de repartir son idénticas. Como referencia, valores alrededor de 0.3 indican un parecido moderado.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Montones formados</th>
+<th>coincidencia con los bloques</th>
+<th>con los grupos (columnas)</th>
+<th>con los periodos (filas)</th>
+<th>con las familias químicas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>0.23</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.27</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.32</td>
+<td>0.28</td>
+<td>0.12</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.29</td>
+<td>0.35</td>
+<td>0.11</td>
+<td>0.37</td>
+</tr>
+<tr>
+<td>25</td>
+<td>0.21</td>
+<td>0.45</td>
+<td>0.10</td>
+<td>0.30</td>
+</tr>
+</tbody>
+</table></div>
+<p>La tabla se lee así. Los montones que forman los datos se parecen moderadamente a las <strong>familias químicas</strong> (alcalinos, halógenos, gases nobles, tierras raras) y, cuando se les permite ser muchos y pequeños, a las <strong>columnas</strong> de la tabla. Pero casi no se parecen a las <strong>filas</strong>: la coincidencia nunca pasa de 0.14. Los periodos no son familias naturales. Son la contabilidad de las capas de electrones, útil para ordenar pero no para agrupar.</p>
+<p>La figura 1, al principio de este ensayo, pinta la tabla de siempre con los ocho montones que encuentran los datos. Varias cosas saltan a la vista:</p>
+<ul>
+<li><strong>El magnesio no está con el calcio, sino con el zinc, el cadmio y el mercurio.</strong> En la forma corta original de Mendeleev, magnesio, zinc y cadmio compartían el grupo II. La tabla moderna los separa diez columnas.</li>
+<li><strong>El calcio, el estroncio y el bario caen con los lantánidos.</strong> Son grandes, ceden electrones con facilidad y casi siempre forman iones de carga +2 o +3: se comportan como «tierras raras honorarias».</li>
+<li><strong>El torio, el protactinio, el uranio y el neptunio caen con el titanio, el circonio, el hafnio, el niobio, el tantalio y el tungsteno</strong>, mientras que el plutonio, el americio y el curio se quedan con los lantánidos. La frontera dentro de los actínidos aparece sola.</li>
+<li><strong>El hidrógeno cae con el oxígeno, el flúor, el helio y el neón</strong>, y <strong>el nitrógeno con los gases nobles</strong>. Las propiedades de material agrupan por estado físico (gas, líquido o sólido) tanto como por estructura electrónica.</li>
+</ul>
+<h3 id="paso-5-el-mapa">Paso 5: el mapa</h3>
+<p>Para ver la nube entera hacen falta métodos que la aplanen en una hoja sin romperla demasiado. <strong>UMAP</strong> construye un mapa de dos dimensiones que respeta, sobre todo, quién es vecino de quién (figura 5). Funciona como el mapa del metro: no respeta las distancias reales de la ciudad, pero sí qué estación está junto a cuál. Por eso en este mapa la cercanía significa parecido, pero los ejes no tienen unidades. El <strong>PCA</strong> del capítulo III, en cambio, conserva mejor las distancias grandes y sus ejes sí significan algo (figura 6).</p>
+<figure><img src="figuras/fig05_mapa_umap.png" alt="Figura 5. Los 96 elementos colocados por UMAP usando solo sus 20 propiedades. Elementos cercanos son elementos parecidos. El color indica el bloque de la tabla, que el algoritmo nunca vio." loading="lazy"><figcaption>Figura 5. Los 96 elementos colocados por UMAP usando solo sus 20 propiedades. Elementos cercanos son elementos parecidos. El color indica el bloque de la tabla, que el algoritmo nunca vio.</figcaption></figure>
+<p>En el mapa de UMAP los no metales que forman enlaces compartidos (carbono, silicio, fósforo, azufre, los halógenos pesados) forman una isla; los gases ligeros y los nobles, otra. El resto de los elementos se estira en una sola cinta: arranca en los metales ligeros (litio, sodio, berilio, magnesio) y en los metales del bloque p (plomo, bismuto, talio), pasa por los metales de transición tardíos (cobre, plata, oro, platino) y los metales duros (tungsteno, molibdeno, tantalio), y desemboca en las tierras raras y, al final, en los alcalinos y alcalinotérreos pesados. Esa cinta es casi un orden de una sola dimensión, y volveremos a ella en el capítulo VII.</p>
+<figure><img src="figuras/fig06_mapa_pca.png" alt="Figura 6. El mismo espacio visto con los dos primeros ejes del PCA: a la derecha, más agarre de los electrones (no metales); arriba, más cohesión y valencia." loading="lazy"><figcaption>Figura 6. El mismo espacio visto con los dos primeros ejes del PCA: a la derecha, más agarre de los electrones (no metales); arriba, más cohesión y valencia.</figcaption></figure>
+<h3 id="paso-6-arriba-abajo-o-a-los-lados">Paso 6: ¿arriba-abajo o a los lados?</h3>
+<p>La prueba más reveladora es la más sencilla. Para cada elemento busco al elemento que más se le parece en las 20 propiedades y anoto dónde está en la tabla: en la misma columna (vertical), en la misma fila y a uno o dos lugares (horizontal), en diagonal o en otro lugar.</p>
+<figure><img src="figuras/fig07_vecino_mas_parecido.png" alt="Figura 7. Dónde está, en la tabla, el elemento más parecido a cada uno, separado por bloques." loading="lazy"><figcaption>Figura 7. Dónde está, en la tabla, el elemento más parecido a cada uno, separado por bloques.</figcaption></figure>
+<p>El resultado (figura 7) parte a la tabla en dos mundos. En el <strong>bloque s</strong> (las dos primeras columnas), 12 de 14 elementos tienen a su pariente más cercano arriba o abajo. En el <strong>bloque p</strong> (las seis columnas de la derecha), 17 de 30. En el <strong>bloque d</strong> (los metales de transición, al centro), el parecido se reparte exactamente mitad y mitad: 13 verticales y 13 horizontales. Y en el <strong>bloque f</strong> (las dos filas de abajo), 17 de 21 elementos tienen a su pariente más cercano <em>en la misma fila</em>; solo uno lo tiene en la misma columna: el curio con el gadolinio, que tienen su capa f llena exactamente a la mitad.</p>
+<p>Es decir, la tabla periódica superpone <strong>dos maneras de parecerse</strong>. En los grupos principales manda el parentesco vertical: el sodio se parece al potasio, que está debajo. En las tierras raras manda el parentesco horizontal: el neodimio se parece al praseodimio y al prometio, sus vecinos de fila, mucho más que a cualquier elemento de otra fila. Una cuadrícula de dos dimensiones no puede representar bien las dos cosas a la vez, y la solución histórica fue sacar a los lantánidos y actínidos del cuerpo de la tabla y ponerlos en una nota al pie. Ese exilio no es una decisión estética para que la tabla quepa en la página: <strong>es la confesión geométrica de que el plano no alcanza</strong>.</p>
+
+<h2 id="capitulo-vi-los-datos-como-arbitro-de-las-viejas-polemicas">Capítulo VI. Los datos como árbitro de las viejas polémicas</h2>
+<blockquote>
+<p><strong>En una frase:</strong> usados como árbitro, los datos resuelven algunas discusiones clásicas sobre dónde va cada elemento, y muestran que otras no tienen una sola respuesta.</p>
+</blockquote>
+<h3 id="paso-7-cuatro-lentes">Paso 7: cuatro lentes</h3>
+<p>La tabla periódica tiene varias polémicas abiertas desde hace décadas. Como ya tengo una medida de parecido, puedo usarla de árbitro. Pero primero hay que reconocer que «parecido» depende de qué se mire, igual que dos hermanos pueden parecerse en la cara y no en el carácter. Por eso repito el cálculo con cuatro <strong>lentes</strong>: todas las propiedades; solo las del <strong>átomo aislado</strong> (ionización, afinidad, electronegatividad de Allen, polarizabilidad, radios); solo las del <strong>enlace químico</strong> (electronegatividad de Pauling, estados de oxidación, radio covalente, primera ionización y afinidad); y solo las del <strong>material</strong> (fusión, ebullición, entalpías, densidad, conductividad).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Polémica</th>
+<th>Lo que dicen los datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿El hidrógeno va sobre el litio, sobre el flúor o sobre el carbono?</td>
+<td>Con ninguna lente quedan el litio o el sodio entre sus tres parientes más cercanos. Sus vecinos son el oxígeno, el nitrógeno, el carbono y los gases ligeros (helio, neón). Ponerlo sobre el litio es una convención basada en que tiene un solo electrón externo, como los alcalinos, no en su química.</td>
+</tr>
+<tr>
+<td>¿El helio va sobre el neón (tabla clásica) o sobre el berilio (tabla de Janet)?</td>
+<td>Neón, con las cuatro lentes. El berilio queda último o penúltimo entre los candidatos en todas.</td>
+</tr>
+<tr>
+<td>Grupo 3: ¿bajo el itrio va el lantano o el lutecio?</td>
+<td>El elemento más parecido al itrio es el lutecio con las cuatro lentes. El escandio también prefiere al lutecio o al itrio antes que al lantano.</td>
+</tr>
+<tr>
+<td>El torio, el protactinio y el uranio: ¿actínidos o metales de transición?</td>
+<td>Con las lentes del enlace y del material, el torio se parece al circonio y al hafnio, y el protactinio al niobio y al tantalio. Con la lente del átomo aislado, se parecen al cerio y al praseodimio. El uranio se parece al tungsteno con la lente del enlace, al neodimio con la del material, y queda empatado entre los dos con la del átomo.</td>
+</tr>
+<tr>
+<td>El curio</td>
+<td>Se parece al gadolinio, con las cuatro lentes.</td>
+</tr>
+<tr>
+<td>El magnesio: ¿calcio o zinc?</td>
+<td>Con las cuatro lentes, el zinc o el cadmio quedan antes que el calcio, aunque por poco margen.</td>
+</tr>
+<tr>
+<td>El mercurio (lente del material)</td>
+<td>Sus vecinos son el cesio, el rubidio y el potasio: un metal cuyos átomos se pegan tan débilmente que es líquido a temperatura ambiente.</td>
+</tr>
+<tr>
+<td>El oro (lente del átomo aislado)</td>
+<td>Sus vecinos son el platino, el telurio y el selenio: un metal que atrae los electrones casi como un no metal.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Algunos de estos veredictos merecen comentario.</p>
+<p><strong>El helio y la tabla de Janet.</strong> En 1928 el ingeniero francés Charles Janet propuso una tabla «en escalón izquierdo» construida solo con el orden de llenado de los electrones: cada fila reúne a los elementos que llenan secciones equivalentes. Es la tabla más elegante desde el punto de vista de la física, y en ella el helio va sobre el berilio, porque los dos tienen su capa más externa con dos electrones. Los datos la contradicen sin ambigüedad: el helio es un gas noble en todas sus propiedades y no se parece en nada al berilio, un metal. La tabla más fundamental para la física no es la más fiel a la química.</p>
+<p><strong>El grupo 3.</strong> Durante décadas la mayoría de las tablas pusieron al lantano y al actinio bajo el itrio; muchas tablas recientes ponen al lutecio y al laurencio. La Unión Internacional de Química Pura y Aplicada (IUPAC) formó en 2015 un grupo de trabajo para decidir, y en su informe provisional de 2021 concluyó algo muy revelador: que no existe un criterio objetivo para elegir entre las dos opciones y que la decisión es, en el fondo, una convención. El informe incluso admitió que tal vez no exista una tabla óptima en un sentido puramente objetivo. Los datos de este ensayo inclinan la balanza hacia el lutecio, pero sin aplastarla: en el examen del capítulo VII, la versión con lutecio supera a la versión con lantano en el 73% de las repeticiones. Es una preferencia, no una demostración. Y en el capítulo VIII aparecerá un criterio igual de razonable, el de las tríadas, que da el veredicto contrario.</p>
+<p><strong>Los actínidos y la guerra.</strong> Antes de 1944 el torio, el protactinio y el uranio se colocaban bajo el hafnio, el tantalio y el tungsteno, entre los metales de transición. Ese año, en pleno Proyecto Manhattan, Glenn Seaborg propuso el concepto de actínidos: una segunda serie interna, análoga a los lantánidos, que empieza después del actinio. La propuesta guio el descubrimiento del americio y del curio y hoy es la tabla oficial. Los datos dicen que <strong>las dos ubicaciones tenían razón, cada una con su lente</strong>. En el enlace químico, los tres primeros actínidos se comportan como metales de transición, con estados de oxidación altos: el torio como el circonio, el protactinio como el niobio, el uranio como el tungsteno. Como átomos aislados, el torio y el protactinio se parecen más al cerio y al praseodimio. A partir del plutonio, el parecido con las tierras raras gana con todas las lentes. Seaborg no corrigió un error: eligió una de dos verdades parciales.</p>
+<p><strong>El mercurio y el oro.</strong> Los dos casos más raros de la tabla tienen la misma causa: la <strong>relatividad</strong> de Einstein. En los átomos muy pesados, el núcleo tiene tanta carga que los electrones más cercanos se mueven a una fracción considerable de la velocidad de la luz. A esas velocidades se comportan como si pesaran más, y sus órbitas se encogen. Lo mismo les pasa a los electrones externos de tipo s, que pasan parte de su tiempo muy cerca del núcleo: su capa también se contrae. El oro sujeta entonces a su electrón externo con tanta fuerza que se comporta casi como un halógeno: existen compuestos, como el CsAu, donde el oro es el ion negativo. El mercurio, con sus dos electrones externos encogidos y poco disponibles para enlazarse, tiene átomos que se pegan tan débilmente que es líquido. Los datos lo detectan sin saber nada de relatividad: con la lente del material, el pariente más cercano del mercurio es el cesio.</p>
+
+<h2 id="capitulo-vii-examen-a-las-tablas">Capítulo VII. Examen a las tablas</h2>
+<blockquote>
+<p><strong>En una frase:</strong> calificadas por cuántos parentescos reales conservan, la tabla actual, la de Janet y dos ordenamientos de una sola línea empatan; hay mapas mejores, pero pagan un precio.</p>
+</blockquote>
+<h3 id="paso-8-una-manera-de-calificar-tablas">Paso 8: una manera de calificar tablas</h3>
+<p>Si los datos definen quién se parece a quién, cualquier tabla se puede calificar con una pregunta sencilla: <strong>de los tres elementos más parecidos a cada uno, ¿cuántos quedan entre sus seis vecinos más cercanos en la tabla?</strong></p>
+<p>Un ejemplo lo aclara. Los tres elementos más parecidos al magnesio, según las 20 propiedades, son el zinc, el cadmio y el calcio. En la tabla actual, los seis vecinos más cercanos del magnesio son el berilio, el sodio, el calcio, el litio, el potasio y el estroncio. De sus tres parientes reales, solo el calcio está ahí: la tabla «acierta» uno de tres para el magnesio. El examen repite la cuenta para los 96 elementos y promedia. Una tabla perfecta sacaría 100%. Una tabla al azar saca alrededor de 4%.</p>
+<p>Califiqué ocho arreglos publicados o reconstruidos:</p>
+<ul>
+<li>la <strong>tabla larga de 32 columnas</strong>, que es la tabla actual con las tierras raras metidas en su lugar en vez de abajo, en su versión con lutecio en el grupo 3 (la que recomienda hoy la mayoría de los especialistas) y en su versión con lantano;</li>
+<li>la <strong>tabla de Janet</strong> (1928), construida con el orden de llenado de los electrones;</li>
+<li>la <strong>escala de Pettifor</strong> (1984), que acomoda a todos los elementos en una sola línea, pensada para predecir qué estructura cristalina forman los compuestos;</li>
+<li>la <strong>escala de Glawe</strong> (2016), que recalcula la idea de Pettifor con minería de datos: revisa miles de cristales conocidos, estima qué tan probable es que un elemento sustituya a otro en la misma estructura y los ordena en una línea para que los intercambiables queden juntos;</li>
+<li>el <strong>número de Mendeleev de Villars</strong>, otra escala de una sola línea muy usada en ciencia de materiales;</li>
+<li>una <strong>reconstrucción de la forma corta de Mendeleev</strong>, con ocho grupos, subgrupos A y B en filas alternadas, todos los lantánidos en una sola casilla y el torio, el protactinio y el uranio en los grupos IV, V y VI, como antes de 1944;</li>
+<li>la simple <strong>línea por número atómico</strong>.</li>
+</ul>
+<p>Como referencia añadí dos mapas construidos con los propios datos (PCA y UMAP), que funcionan como techo, y una tabla al azar, que funciona como piso.</p>
+<h3 id="paso-9-los-resultados">Paso 9: los resultados</h3>
+<figure><img src="figuras/fig08_examen_tablas.png" alt="Figura 8. Calificación de cada tabla: porcentaje de los tres parientes más parecidos de cada elemento que quedan entre sus seis vecinos en la tabla. La línea negra muestra el rango de resultados al repetir el examen 200 veces con distintas propiedades." loading="lazy"><figcaption>Figura 8. Calificación de cada tabla: porcentaje de los tres parientes más parecidos de cada elemento que quedan entre sus seis vecinos en la tabla. La línea negra muestra el rango de resultados al repetir el examen 200 veces con distintas propiedades.</figcaption></figure>
+<p>Los resultados (figura 8) tienen tres lecturas.</p>
+<p><strong>Primera: hay un empate en la cima.</strong> La escala de Glawe (63.9%), la tabla larga con lutecio (63.2%), la escala de Pettifor (62.8%), la tabla larga con lantano (62.2%) y la tabla de Janet (61.8%) quedan tan cerca que no se pueden distinguir. Para comprobarlo repetí el examen 200 veces, cada vez con 15 propiedades elegidas al azar de las 20, como si se le pidiera el veredicto a 200 jurados que se fijan en cosas distintas. Las calificaciones de esas cinco tablas se enciman casi por completo. La tabla con lutecio supera o empata a la de Janet en el 99% de las repeticiones, pero a la escala de Glawe solo en el 34%.</p>
+<p><strong>Segunda: una sola dimensión basta casi tanto como dos.</strong> Este es el resultado más provocador. Las escalas de Pettifor y de Glawe son <em>líneas</em>: cada elemento tiene un solo número, como en una fila india. Y aun así conservan los parentescos químicos igual de bien que la tabla de dos dimensiones. La segunda dimensión de la tabla compra poco en este examen. Para no exagerar: la tabla larga sí gana cuando se afina la pregunta (si se pregunta solo por el pariente número uno de cada elemento y si queda entre sus cuatro vecinos en la tabla, saca 77.1% contra 69.8% de Glawe y 62.5% de Pettifor). La segunda dimensión sirve para el detalle más fino y, sobre todo, para algo que este examen no mide: hacer visible la ley física detrás del orden.</p>
+<p><strong>Tercera: sí existen arreglos mejores, pero tienen un precio.</strong> El mapa UMAP conserva el <strong>83%</strong> de los parentescos y el mapa PCA el <strong>75%</strong>. Hay, por lo tanto, maneras de acomodar a los elementos en una hoja que respetan el parecido químico mucho mejor que la tabla de Mendeleev. Pero son mapas irregulares, sin filas ni columnas, que dependen de qué propiedades se eligieron y cómo se pesaron. Un mapa así no tiene casillas vacías, y sin casillas vacías Mendeleev no habría podido predecir el galio. La regularidad de la cuadrícula es justamente lo que la hace útil para pensar.</p>
+<p>Dos aclaraciones de honestidad. La forma corta de Mendeleev saca un 33% muy bajo, pero ese número castiga sobre todo a mi reconstrucción (todos los lantánidos en una casilla, subgrupos en filas alternadas) y no a Mendeleev, que trabajaba con 63 elementos y sin gases nobles. Y la tabla de Janet, que empata en este examen de vecinos inmediatos, sale mal en una segunda prueba que revisa si las distancias grandes también se respetan (la correlación de Mantel: 0.24 para Janet contra 0.46 para la tabla larga). Janet conserva bien a los vecinos cercanos, pero deforma mucho la geometría a gran escala; por ejemplo, al mandar al helio junto al berilio.</p>
+<h3 id="paso-10-el-collar">Paso 10: el collar</h3>
+<p>Si una línea funciona tan bien, ¿cuál sería la mejor línea posible? Es el famoso <strong>problema del agente viajero</strong>: encontrar la ruta más corta que pase una sola vez por cada ciudad. Aquí las «ciudades» son los 96 elementos y las distancias son sus diferencias en las 20 propiedades. No existe una manera rápida de encontrar la ruta perfecta, pero sí de encontrar una muy buena: empezar cada vez por el elemento más cercano y luego ir deshaciendo los cruces del recorrido hasta que ya no se pueda acortar más (el método se llama 2-opt). Lo repetí desde 40 puntos de partida distintos y me quedé con el mejor resultado.</p>
+<figure><img src="figuras/fig09_collar.png" alt="Figura 9. El collar: la ruta más corta encontrada que pasa una sola vez por los 96 elementos. Se lee en zigzag: la primera fila de izquierda a derecha, la segunda de derecha a izquierda, y así sucesivamente." loading="lazy"><figcaption>Figura 9. El collar: la ruta más corta encontrada que pasa una sola vez por los 96 elementos. Se lee en zigzag: la primera fila de izquierda a derecha, la segunda de derecha a izquierda, y así sucesivamente.</figcaption></figure>
+<p>El collar mide 179.9 unidades de distancia, un <strong>38% menos</strong> que recorrer los elementos en el orden de la tabla (290.4) y un <strong>21% menos</strong> que recorrerlos en el orden de Pettifor (227.6); esta última comparación favorece al collar, porque Pettifor no buscaba lo mismo. Algunos tramos se leen como frases químicas:</p>
+<blockquote>
+<p>… Fr → Cs → Rb → K → Na → Li → Be → Mg → Zn → Cd → Hg …</p>
+<p>… Ce → Np → U → Pa → Th → Zr → Hf → Ta …</p>
+<p>… Ti → Sc → Lu → Y → Dy …</p>
+<p>… Tm → Sm → Eu → Yb → Ca → Sr → Ba → Ra …</p>
+</blockquote>
+<p>El último tramo es el más bonito. El europio y el iterbio son los dos lantánidos que, en estado metálico, ceden dos electrones al conjunto en lugar de tres, como el calcio o el bario. Por eso son más grandes, más blandos y menos densos que sus vecinos de fila. Sin saber nada de esto, el collar los saca de las tierras raras y los pone en la puerta de los alcalinotérreos, justo antes del calcio. Y el tercer tramo repite, a su manera, el veredicto sobre el grupo 3: escandio, lutecio e itrio van juntos, y el itrio se continúa en el disprosio, una tierra rara pesada.</p>
+<p>Una advertencia: el collar solo tiene sentido por tramos. Su parecido global con el orden de Pettifor es bajo (correlación de 0.355), porque hay muchos collares casi igual de cortos que recorren las regiones en distinto orden. Lo que se conserva son los tramos, no la secuencia completa.</p>
+
+<h2 id="capitulo-viii-otras-relaciones-escondidas">Capítulo VIII. Otras relaciones escondidas</h2>
+<blockquote>
+<p><strong>En una frase:</strong> algunas relaciones que los químicos conocen como curiosidades se confirman con los datos, otras casi desaparecen, y debajo de todo aparece una segunda tabla, la del núcleo.</p>
+</blockquote>
+<p>Las columnas y las filas no son los únicos parentescos que conocen los químicos. Hay una colección de relaciones «secundarias» que se enseñan como curiosidades: la relación diagonal, el vínculo entre los grupos n y n + 10, el salto de caballo, la contracción lantánida, las tríadas. El filósofo de la química Eric Scerri les dedica un capítulo entero de su libro sobre la tabla, justamente porque ninguna cabe en la cuadrícula. Este capítulo las pone a prueba con la misma vara que todo lo demás y agrega dos relaciones que no vienen de la química: la del núcleo atómico y la de la geología.</p>
+<h3 id="paso-11-las-relaciones-clasicas-una-por-una">Paso 11: las relaciones clásicas, una por una</h3>
+<p>Para cada par de elementos hago una pregunta sencilla: <strong>si ordeno a los otros 95 elementos del más parecido al menos parecido al primero, ¿en qué lugar queda el segundo?</strong> Un 1 significa que es su pariente más cercano; un 50, que está a media lista. Como control incluyo cuatro pares de vecinos verticales comunes (cloro y bromo, azufre y selenio, calcio y estroncio, cobre y plata), que quedan siempre en los lugares 1 o 2.</p>
+<figure><img src="figuras/fig10_relaciones_clasicas.png" alt="Figura 10. Lugar que ocupa el segundo elemento de cada par en la lista de parecidos del primero, con las cuatro lentes. Los números bajos, en azul oscuro, indican parentesco fuerte." loading="lazy"><figcaption>Figura 10. Lugar que ocupa el segundo elemento de cada par en la lista de parecidos del primero, con las cuatro lentes. Los números bajos, en azul oscuro, indican parentesco fuerte.</figcaption></figure>
+<p><strong>La relación diagonal</strong> une a un elemento con el que está una fila abajo y una columna a la derecha: litio con magnesio, berilio con aluminio, boro con silicio. Los datos la confirman a medias. El magnesio es el tercer pariente del litio (el segundo con la lente del enlace); el berilio y el aluminio son mutuamente el pariente más cercano con la lente del material; y aparece una diagonal que los libros casi no mencionan: el fósforo es el segundo pariente del carbono. La del boro con el silicio, en cambio, solo se sostiene con la lente del material.</p>
+<p>Aquí aparece algo inesperado: <strong>el parentesco no es simétrico</strong>. El magnesio es el tercer pariente del litio, pero el litio es apenas el pariente número 82 del magnesio. No es una contradicción. El litio tiene pocos elementos parecidos, así que el magnesio, aunque no esté tan cerca, le queda entre los primeros; el magnesio, en cambio, está rodeado de parientes cercanos (zinc, cadmio, calcio) y el litio se pierde en la multitud. Es lo mismo que pasa entre personas: que tú seas mi mejor amigo no te obliga a tenerme entre los tuyos.</p>
+<p><strong>El grupo n y el grupo n + 10</strong> es la herencia de las tablas cortas de Mendeleev, que tenían ocho columnas en lugar de dieciocho. En ellas el magnesio y el zinc, el aluminio y el escandio, o el cloro y el manganeso compartían columna; en la tabla actual están separados por diez columnas. El químico Michael Laing recordó esta relación en 1989 y Geoff Rayner-Canham la estudió con detalle. Los datos la confirman solo en el borde izquierdo: el zinc es el pariente número 1 del magnesio, y el escandio es el tercero del aluminio con la lente del enlace. Más a la derecha el vínculo se desvanece: el manganeso es apenas el pariente 25 del cloro, aunque los dos lleguen al estado de oxidación +7 y formen óxidos de fórmula parecida (Cl₂O₇ y Mn₂O₇). Una fórmula parecida no basta para hacer un parentesco cuando todo lo demás es distinto.</p>
+<p><strong>El salto de caballo</strong>, otra observación de Laing, une elementos de la esquina inferior derecha de la tabla que están separados como el movimiento del caballo en el ajedrez: una fila abajo y dos columnas a la derecha. Los datos lo apoyan en dos pares, el cadmio con el plomo (lugar 3) y el indio con el bismuto (lugar 5, y mutuamente entre los primeros con la lente del enlace); lo apoyan débilmente en la plata con el talio (lugar 12), y no lo ven en el zinc con el estaño ni en el galio con el antimonio. Hay un detalle revelador: el indio y el bismuto se parecen mucho con la lente del enlace y bastante menos con la del material. Es exactamente lo que encontraron Rayner-Canham y Oldford en 2007: la relación vive en las fórmulas y en el comportamiento de los compuestos, no en propiedades físicas como los puntos de fusión. Su origen es el llamado «par inerte»: en la sexta fila, los dos electrones más externos se resisten a participar en los enlaces (otra vez por efecto de la relatividad), y el talio, el plomo y el bismuto prefieren estados de oxidación dos unidades más bajos de lo que indicaría su columna. Con eso terminan imitando a la plata, al cadmio y al indio.</p>
+<h3 id="paso-12-gemelos-y-divorcios">Paso 12: gemelos y divorcios</h3>
+<p>En la sexta fila de la tabla, justo antes del hafnio, se intercalan los catorce lantánidos. Mientras se van agregando sus electrones a una capa interna, la 4f, esa capa «tapa» mal la carga del núcleo, que jala cada vez con más fuerza a los electrones de afuera. El resultado es que los átomos se encogen más de lo esperado a lo largo de la serie: es la <strong>contracción lantánida</strong>. Al terminar la serie, el hafnio queda casi del mismo tamaño que el circonio, que está justo arriba, aunque tenga 32 protones más; lo mismo pasa con el tantalio y el niobio, y con el tungsteno y el molibdeno. La química lo sabe desde hace un siglo: separar el circonio del hafnio es una de las tareas más difíciles de la metalurgia.</p>
+<p>Los datos lo ven con nitidez. El circonio y el hafnio son mutuamente el pariente más cercano, igual que el niobio y el tantalio, y el molibdeno y el tungsteno casi. Para medirlo en todas las columnas comparo dos distancias: la que hay entre el elemento de la fila 5 y el de la fila 6, y la que hay entre el de la fila 4 y el de la fila 5. Si la primera es menor, el elemento de la fila 6 es casi gemelo del de arriba. En los grupos 3 a 9, la razón entre las dos distancias es menor que 1 (entre 0.61 y 0.91): el par de abajo se parece más entre sí que el par de arriba (figura 11).</p>
+<figure><img src="figuras/fig11_gemelos_y_relatividad.png" alt="Figura 11. Cociente entre la distancia de las filas 5 y 6 y la distancia de las filas 4 y 5 en cada columna. Menor que 1 (azul): el elemento de la fila 6 es casi gemelo del de arriba. Mayor que 1 (rojo): se aleja." loading="lazy"><figcaption>Figura 11. Cociente entre la distancia de las filas 5 y 6 y la distancia de las filas 4 y 5 en cada columna. Menor que 1 (azul): el elemento de la fila 6 es casi gemelo del de arriba. Mayor que 1 (rojo): se aleja.</figcaption></figure>
+<p>Y de pronto, a partir del grupo 10, la razón se dispara: 1.10 en el platino, 2.09 en el oro, 2.22 en el mercurio, 1.45 en el talio y 1.54 en el plomo. Es el <strong>divorcio relativista</strong>. En esos elementos el encogimiento por relatividad, que vimos en el capítulo VI, pesa más que la contracción lantánida, y el elemento de la fila 6 se aleja de su pariente de la fila 5. Las dos fuerzas que deforman la tabla en su fila más pesada, la contracción lantánida y la relatividad, se pueden ver una al lado de la otra en una sola gráfica.</p>
+<h3 id="paso-13-el-itrio-un-lantanido-honorario">Paso 13: el itrio, un lantánido honorario</h3>
+<p>El itrio no es un lantánido, pero los geólogos lo cuentan entre las «tierras raras» porque aparece en los mismos minerales que los lantánidos pesados. Los datos le dan la razón a la geología: con las lentes del átomo y del enlace, el itrio y el disprosio son mutuamente el pariente más cercano, y con todas las propiedades lo son el itrio y el lutecio. Los libros suelen emparejar al itrio con el holmio, porque sus iones tienen casi el mismo tamaño; en estos datos el holmio queda más atrás (lugar 8), detrás del disprosio. Es una diferencia menor que vale la pena registrar: el tamaño de los iones no lo es todo.</p>
+<h3 id="paso-14-las-triadas-de-dobereiner-y-la-trampa-del-grupo-3">Paso 14: las tríadas de Döbereiner y la trampa del grupo 3</h3>
+<p>La primera relación periódica de la historia no la vio Mendeleev, sino el químico alemán Johann Döbereiner, en 1829. Notó que en ciertos tríos de elementos parecidos (litio, sodio y potasio; calcio, estroncio y bario; cloro, bromo y yodo) el peso atómico del elemento de en medio es casi el promedio de los otros dos. La idea se puede extender a las 20 propiedades: una tríada es buena si el elemento de en medio cae cerca del punto medio entre los otros dos en el espacio de propiedades. El cuadro mide qué tan lejos queda de ese punto medio: 0 sería una tríada perfecta.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tríada</th>
+<th>Desvío del punto medio (0 = perfecta)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ca–Sr–Ba</td>
+<td>0.13</td>
+</tr>
+<tr>
+<td>Sc–Y–La</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>Li–Na–K</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>S–Se–Te</td>
+<td>0.23</td>
+</tr>
+<tr>
+<td>Os–Ir–Pt</td>
+<td>0.28</td>
+</tr>
+<tr>
+<td>Fe–Co–Ni</td>
+<td>0.33</td>
+</tr>
+<tr>
+<td>P–As–Sb</td>
+<td>0.37</td>
+</tr>
+<tr>
+<td>Cl–Br–I</td>
+<td>0.54</td>
+</tr>
+<tr>
+<td>Sc–Y–Lu</td>
+<td>0.59</td>
+</tr>
+<tr>
+<td>Ru–Rh–Pd</td>
+<td>0.76</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las tríadas de alcalinos y alcalinotérreos que vio Döbereiner son excelentes. La de los halógenos, que también vio, es mediocre en el espacio de propiedades: el yodo es un sólido y el cloro un gas, y eso pesa mucho en las propiedades de material.</p>
+<p>Pero lo interesante está en el grupo 3. <strong>Con el criterio de las tríadas, el itrio queda casi exactamente a la mitad entre el escandio y el lantano (0.15), y muy lejos de la mitad entre el escandio y el lutecio (0.59).</strong> Es decir: el criterio del pariente más cercano favorece al lutecio, y el criterio de las tríadas favorece al lantano. Los dos son razonables, los dos se han usado en la discusión real y dan veredictos opuestos. La razón es sencilla: el lutecio se parece <em>tanto</em> al itrio que el itrio no puede estar a medio camino hacia él. Este pequeño cálculo reproduce, en miniatura, la conclusión del grupo de trabajo de la IUPAC: no hay un criterio objetivo que decida, porque cada criterio razonable mide una cosa distinta.</p>
+<h3 id="paso-15-que-propiedades-obedecen-la-ley-periodica">Paso 15: qué propiedades obedecen la ley periódica</h3>
+<p>No todas las propiedades son igual de periódicas. Para cada una calculo cuánto se acorta la diferencia entre elementos separados por 8, 18 y 32 lugares, comparada con otras separaciones. Ese porcentaje es su <em>índice de periodicidad</em>: entre más alto, más claramente se repite la propiedad a lo largo de la tabla (figura 12).</p>
+<figure><img src="figuras/fig12_periodicidad_por_propiedad.png" alt="Figura 12. Índice de periodicidad de cada propiedad. En azul intenso, las propiedades de valencia." loading="lazy"><figcaption>Figura 12. Índice de periodicidad de cada propiedad. En azul intenso, las propiedades de valencia.</figcaption></figure>
+<p>Las más periódicas son las de <strong>valencia</strong>, es decir, las que describen de cuántas maneras se combina un elemento: el estado de oxidación máximo y la afinidad electrónica (26%), el estado de oxidación mínimo (23%) y el número de estados de oxidación (21%). Las menos periódicas son las de <strong>tamaño</strong>: el radio atómico y la polarizabilidad (10%). La razón es que los átomos crecen de forma sostenida al bajar por cualquier columna, y esa tendencia de fondo diluye el ritmo; la valencia, en cambio, vuelve a empezar limpiamente en cada fila. Mendeleev no tenía este cálculo, pero eligió bien: su criterio principal para acomodar a los elementos era la valencia, reflejada en las fórmulas de sus óxidos y sus compuestos con hidrógeno. La ley periódica es, ante todo, una ley de la valencia.</p>
+<h3 id="paso-16-la-otra-tabla-periodica-la-del-nucleo">Paso 16: la otra tabla periódica, la del núcleo</h3>
+<p>Todo lo anterior trata de los electrones. Pero cada elemento tiene también un núcleo, y el núcleo tiene su propia estructura de capas. En 1949, Maria Goeppert Mayer y, por separado, Otto Haxel, Hans Jensen y Hans Suess explicaron por qué los núcleos con 2, 8, 20, 28, 50, 82 o 126 protones o neutrones son especialmente estables. Son los <strong>números mágicos</strong> nucleares, el equivalente de los gases nobles para el núcleo (el trabajo les valió el Premio Nobel a Goeppert Mayer y a Jensen en 1963). Esos números no coinciden con los de los electrones (2, 10, 18, 36, 54, 86), porque las fuerzas que los producen son distintas.</p>
+<p>La huella más visible de esa otra tabla es el número de <strong>isótopos estables</strong> de cada elemento: las variantes del mismo elemento, con distinto número de neutrones, que no se desintegran (figura 13). Los elementos de número atómico <strong>par</strong> tienen en promedio 4.9 isótopos estables; los <strong>impares</strong>, 1.24, y ninguno tiene más de dos. Es el efecto del apareamiento: los protones, como los electrones, se estabilizan en parejas. El campeón absoluto es el <strong>estaño, con número atómico 50, número mágico, y 10 isótopos estables</strong>. Hasta el bismuto (número 83), solo el tecnecio y el prometio carecen por completo de isótopos estables; y el bismuto mismo resultó ser radiactivo en 2003, con una vida media de unos 2 × 10¹⁹ años, más de mil millones de veces la edad del universo.</p>
+<figure><img src="figuras/fig13_tabla_del_nucleo.png" alt="Figura 13. Número de isótopos estables de cada elemento. En azul, número atómico par; en gris, impar. Con etiqueta, los números mágicos nucleares." loading="lazy"><figcaption>Figura 13. Número de isótopos estables de cada elemento. En azul, número atómico par; en gris, impar. Con etiqueta, los números mágicos nucleares.</figcaption></figure>
+<p>Esta segunda tabla está superpuesta a la primera sobre el mismo eje, el número atómico, y la química no la ve. Lo comprobé: entrené un clasificador (un modelo estadístico que aprende a separar dos grupos) para que adivinara, a partir de las 20 propiedades, si el número atómico de cada elemento es par o impar. Acierta el 53% de las veces, lo mismo que una moneda al aire. Es un recordatorio de que el número atómico no es solo una posición en la fila. Es el número de protones, y los protones tienen su propia música.</p>
+<h3 id="paso-17-la-clasificacion-de-la-tierra">Paso 17: la clasificación de la Tierra</h3>
+<p>La geología también clasificó a los elementos, sin consultar a Mendeleev. En los años veinte, el geoquímico Victor Moritz Goldschmidt los dividió según dónde terminaron cuando la Tierra joven, todavía fundida, se separó en capas: <strong>siderófilos</strong>, que se hundieron con el hierro al núcleo (oro, platino, níquel, cobalto); <strong>calcófilos</strong>, que se combinan con el azufre (cobre, zinc, plomo, arsénico); <strong>litófilos</strong>, que se quedaron en las rocas de la corteza y el manto (alcalinos, tierras raras, aluminio, silicio); y <strong>atmófilos</strong>, que escaparon a la atmósfera (gases nobles, nitrógeno).</p>
+<p>Comparada con los bloques de la tabla periódica, la clasificación de Goldschmidt casi no coincide (0.10 en el índice de coincidencia del capítulo V), ni con las columnas (0.15) ni con las familias químicas (0.13). Pero con los montones que forman los datos coincide bastante más: 0.30 si se le piden cinco montones al algoritmo y 0.19 con los ocho de la figura 1. Los siderófilos caen casi todos entre los metales de transición tardíos y los metales duros; los calcófilos, entre los no metales de enlace compartido y los metales del bloque p; los litófilos, entre las tierras raras, los alcalinos y los metales duros. Dicho de otro modo: <strong>el planeta clasificó a los elementos con un criterio que el espacio de propiedades captura mejor que la tabla periódica</strong>. Tiene sentido: la Tierra no leyó configuraciones electrónicas. «Midió», a miles de grados, la afinidad de cada elemento por el hierro, el azufre y el oxígeno, que son justamente propiedades de enlace y de material.</p>
+
+<h2 id="capitulo-ix-lo-que-la-cuadricula-no-puede-ver">Capítulo IX. Lo que la cuadrícula no puede ver</h2>
+<blockquote>
+<p><strong>En una frase:</strong> tres fuentes de datos distintas confirman que el esqueleto de la tabla es real, pero ese esqueleto cambia con la presión, con la relatividad y con la química que conocemos.</p>
+</blockquote>
+<p>Este ensayo no es el primero en dejar que los datos reordenen a los elementos. En 2018, un equipo de la Universidad de Stanford entrenó un algoritmo, <strong>Atom2Vec</strong>, que no usó ninguna propiedad de los átomos: solo aprendió qué compuestos existen en las bases de datos de materiales, como quien aprende el significado de las palabras viendo con qué otras palabras aparecen. Los átomos que aprendió se agrupan, aun así, en familias que coinciden con lo que sabe cualquier químico. La escala de Glawe y sus colegas hizo algo parecido con las sustituciones en cristales, y sus propios autores reconocen que describir bien el parentesco entre elementos requiere dos dimensiones o más. Mi análisis llega a la misma familia de conclusiones por una tercera vía, la de las propiedades medidas, y eso es lo interesante: <strong>tres fuentes de datos distintas (compuestos, sustituciones, propiedades) redescubren el mismo esqueleto</strong>. Ese esqueleto es real.</p>
+<p>Pero el esqueleto tiene condiciones de validez, y la tabla de papel las esconde.</p>
+<p><strong>La presión.</strong> En 2019, Martin Rahm, Roberto Cammi, Neil Ashcroft y Roald Hoffmann calcularon cómo cambian los átomos cuando se les aprieta hasta 300 gigapascales, unos tres millones de veces la presión atmosférica, cerca de la que hay en el centro de la Tierra. A esas presiones la regla de Madelung, la misma que sostiene la tabla de Janet, deja de predecir el orden en que se llenan las capas, y los átomos se acercan a un orden más simple, que depende solo del nivel. El litio pasa a comportarse como un elemento del bloque p, y el sodio se vuelve el alcalino que cede su electrón con más facilidad. A esas presiones hay otra tabla.</p>
+<p><strong>La relatividad.</strong> En el extremo inferior de la tabla, los efectos de la relatividad que vimos en el oro y el mercurio se vuelven dominantes. Los cálculos predicen que el oganesón (número 118), que en la tabla ocupa el lugar de un gas noble, sería en estado sólido un semiconductor. En los elementos más pesados, varias maneras de acomodar los electrones tienen casi la misma energía, y la configuración electrónica deja de ser un criterio claro para ubicarlos. La tabla, construida sobre la idea de que la configuración decide el lugar, empieza a perder su principio de orden justo en la última fila.</p>
+<p><strong>El espacio químico.</strong> Restrepo y sus colegas han mostrado que el sistema periódico depende de los compuestos que se conocen en cada época: el de 1869 reflejaba una química con un fuerte sesgo hacia la química orgánica, dominada por los compuestos de oxígeno, hidrógeno, carbono y nitrógeno. Analizando cómo creció el universo de compuestos conocidos entre 1800 y 2021, encontraron que el sistema convergió en seis etapas hasta una estructura estable, y pronostican que, por la poca diversidad de la química actual, ya casi no cambiará. Es una conclusión curiosa: la tabla está estabilizada no porque hayamos encontrado «la verdad», sino porque la química que hacemos se ha vuelto repetitiva.</p>
+<p>Juntando todo, la tabla periódica real no es una imagen fija sino una <strong>familia de tablas</strong> que depende de al menos tres cosas: qué propiedades se privilegian (la lente), a qué presión y temperatura, y qué compuestos se conocen. La tabla de la pared del salón es la que corresponde a la lente química, a una atmósfera de presión, a temperatura ambiente y a la química del siglo XX.</p>
+
+<h2 id="capitulo-x-coda-parecidos-de-familia">Capítulo X. Coda: parecidos de familia</h2>
+<blockquote>
+<p><strong>En una frase:</strong> las familias de elementos se parecen como se parecen las familias de personas, sin un rasgo único que las defina, y la grandeza de Mendeleev fue elegir un dibujo útil, no encontrar el verdadero.</p>
+</blockquote>
+<p>Wittgenstein, en las <em>Investigaciones filosóficas</em> (§66–67), pidió que pensáramos en todo lo que llamamos «juego»: el ajedrez, el futbol, la rayuela, el solitario. ¿Qué tienen en común? Nada que comparta <em>todo</em> el conjunto. Lo que hay es una red de parecidos que se cruzan y se solapan, a veces en lo grande y a veces en el detalle. Él lo llamó <strong>parecidos de familia</strong> (<em>Familienähnlichkeiten</em>), porque así se parecen los miembros de una familia: uno tiene la nariz del padre, otro los ojos de la abuela, y ningún rasgo único los define a todos.</p>
+<p>Los grupos de la tabla periódica son exactamente eso. El magnesio se parece al calcio en su valencia y al zinc en su tamaño, en la fuerza con que se pegan sus átomos y en el tipo de compuestos que forma. El uranio se parece al tungsteno cuando forma compuestos y al neodimio cuando está solo. El hidrógeno se parece a los alcalinos en que tiene un solo electrón, a los halógenos en que forma moléculas de dos átomos y aniones H⁻, y al carbono en su electronegatividad intermedia. Ninguna propiedad aislada define a una familia; la definen los cruces. El hipergrafo de Leal y Restrepo es, literalmente, la formalización matemática de esa intuición de Wittgenstein, y Restrepo la explica con una imagen que vale la pena retener: el sistema periódico es una escultura iluminada desde distintos lados, y cada tabla es una de sus sombras.</p>
+<p>Borges ya había dicho lo esencial en «El idioma analítico de John Wilkins» (1952), el ensayo de la enciclopedia china que reparte a los animales en categorías absurdas e incompatibles entre sí. Su conclusión fue que «no hay clasificación del universo que no sea arbitraria y conjetural». Y en «Del rigor en la ciencia» (1946) imaginó el mapa de un imperio tan detallado que tenía el tamaño del imperio, y por eso no servía para nada. Mi mapa UMAP, que conserva el 83% de los parentescos, es un paso en esa dirección; la nube completa de 20 dimensiones sería el mapa del tamaño del imperio. La grandeza de Mendeleev no fue encontrar la tabla verdadera, que no existe, sino <strong>elegir una proyección lo bastante simple para dejar huecos</strong>, y lo bastante fiel para que los huecos se llenaran.</p>
+<p>Queda una pregunta incómoda. La tabla que enseñamos está calibrada a una atmósfera de presión y 25 grados centígrados, una condición rarísima en el universo. La mayor parte de la materia ordinaria está en estrellas, plasma y gas difuso, donde la química de laboratorio no existe, y en el interior de los planetas gigantes, donde la presión reescribe la manera en que se acomodan los electrones. <strong>¿Con qué derecho llamamos <em>la</em> tabla periódica a la sombra que proyecta la escultura bajo la luz de un laboratorio terrestre?</strong></p>
+
+<h2 id="limitaciones">Limitaciones</h2>
+<ul>
+<li><strong>La elección de propiedades decide las distancias.</strong> Otra selección de 20 propiedades daría otro espacio. Este no es un defecto del análisis sino su tesis, pero conviene decirlo: los números exactos dependen de la lente. Las 200 repeticiones con 15 propiedades al azar, y las versiones sin estados de oxidación, muestran que las conclusiones principales son estables ante ese cambio.</li>
+<li><strong>Pesos iguales.</strong> Cada propiedad estandarizada pesa lo mismo. Como las propiedades de cohesión son siete y van muy juntas, el espacio les da algo más de peso del que quizá merecen.</li>
+<li><strong>Huecos rellenados.</strong> El 7.4% de las casillas se rellenó con vecinos más cercanos, sobre todo en los metales de transición, los lantánidos y los actínidos. Las conclusiones sobre lantánidos y actínidos son las más sensibles a esto.</li>
+<li><strong>El examen a las tablas mide parentescos, no predicciones.</strong> Una tabla puede ser excelente para predecir propiedades de elementos desconocidos y mediocre para conservar parentescos, o al revés.</li>
+<li><strong>La forma corta de Mendeleev es una reconstrucción mía</strong>, no la tabla de 1869 ni la de 1871.</li>
+<li><strong>UMAP y el collar son aproximaciones.</strong> UMAP depende de sus parámetros y de su punto de partida aleatorio (fijado para que el resultado se pueda repetir); el collar es una ruta muy buena, pero no está garantizado que sea la más corta posible.</li>
+<li><strong>Sin los elementos más pesados.</strong> Los elementos 97 a 118 quedan fuera por falta de mediciones.</li>
+<li><strong>Correcciones a la fuente.</strong> Corregí tres errores evidentes de la base de datos (potasio, estaño y fósforo; capítulo II). Puede haber otros menos evidentes que no detecté.</li>
+<li><strong>Isótopos estables.</strong> Cuento como estables los isótopos con abundancia natural que la fuente no marca como radiactivos. Con esa definición salen 253 hasta el bismuto; las tablas de referencia dan unos 251, según cómo se trate a los isótopos con vidas medias enormes.</li>
+</ul>
+
+<h2 id="apendice-las-herramientas-en-palabras-sencillas">Apéndice: las herramientas, en palabras sencillas</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Para qué sirve aquí</th>
+<th>En palabras sencillas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estandarizar</td>
+<td>Poner las 20 propiedades en la misma escala</td>
+<td>Restar el promedio y dividir entre la variación típica, para que todas se midan en «qué tan lejos del elemento típico»</td>
+</tr>
+<tr>
+<td>Logaritmo</td>
+<td>Comparar propiedades muy disparejas</td>
+<td>Contar órdenes de magnitud: importa que algo sea diez veces mayor, no la diferencia absoluta</td>
+</tr>
+<tr>
+<td>Vecinos más cercanos (KNN)</td>
+<td>Rellenar los datos que faltan</td>
+<td>Estimar el dato que falta con los cinco elementos más parecidos</td>
+</tr>
+<tr>
+<td>Distancia euclidiana</td>
+<td>Medir qué tan distintos son dos elementos</td>
+<td>La regla de Pitágoras aplicada a las 20 propiedades a la vez</td>
+</tr>
+<tr>
+<td>Correlación de Spearman</td>
+<td>Ver qué propiedades van juntas</td>
+<td>Un número entre −1 y +1 que dice si dos propiedades suben y bajan juntas</td>
+</tr>
+<tr>
+<td>Análisis de componentes principales (PCA)</td>
+<td>Encontrar los ejes más informativos</td>
+<td>Fotografiar la nube de datos desde el ángulo donde se ve más extendida</td>
+</tr>
+<tr>
+<td>Dimensión intrínseca (índice de participación, TwoNN)</td>
+<td>Saber cuántas dimensiones tiene de verdad la química</td>
+<td>Como reconocer que una hoja arrugada sigue siendo una hoja de dos dimensiones</td>
+</tr>
+<tr>
+<td>Espectro de recurrencia</td>
+<td>Detectar la periodicidad</td>
+<td>Comparar cada elemento con el que está L lugares adelante y ver para qué saltos se parecen más</td>
+</tr>
+<tr>
+<td>Agrupamiento de Ward</td>
+<td>Formar familias sin etiquetas</td>
+<td>Juntar primero lo más parecido, como quien acomoda calcetines sin saber de qué par son</td>
+</tr>
+<tr>
+<td>Índice de Rand ajustado (ARI)</td>
+<td>Comparar dos clasificaciones</td>
+<td>0 = coinciden como por azar; 1 = son idénticas</td>
+</tr>
+<tr>
+<td>UMAP</td>
+<td>Dibujar un mapa de parentescos</td>
+<td>Como el mapa del metro: respeta quién está junto a quién, no las distancias reales</td>
+</tr>
+<tr>
+<td>Vecinos conservados</td>
+<td>Calificar una tabla</td>
+<td>De los tres parientes reales de cada elemento, cuántos quedan cerca en la tabla</td>
+</tr>
+<tr>
+<td>Remuestreo de propiedades</td>
+<td>Saber si un resultado es sólido</td>
+<td>Repetir el examen 200 veces con distintas propiedades, como pedir el veredicto a 200 jurados</td>
+</tr>
+<tr>
+<td>Correlación de Mantel</td>
+<td>Revisar las distancias grandes</td>
+<td>Comprobar si los elementos muy distintos también quedan lejos en la tabla</td>
+</tr>
+<tr>
+<td>Problema del agente viajero (2-opt)</td>
+<td>Encontrar el mejor orden en una línea</td>
+<td>Buscar la ruta más corta que pase por todos los elementos y deshacer los cruces</td>
+</tr>
+<tr>
+<td>Clasificador</td>
+<td>Probar si las propiedades «saben» algo</td>
+<td>Un modelo que aprende a separar dos grupos; si acierta como una moneda, no sabe nada</td>
+</tr>
+</tbody>
+</table></div>
+
+<h2 id="como-reproducirlo">Cómo reproducirlo</h2>
+<p>Todo el análisis se corre con un solo comando desde la carpeta del proyecto: se instalan las dependencias de <code>requirements.txt</code> y se ejecuta <code>python src/tabla_periodica_analisis.py</code>. Ese programa hace la primera parte (capítulos II a VII) y llama a <code>src/relaciones_y_pagina.py</code>, que hace la segunda (capítulo VIII) y construye el mapa interactivo. No se descarga nada: la base de datos viene dentro de la biblioteca <code>mendeleev</code>, y las tres correcciones a la fuente están en el código. Se generan las 13 figuras, las tablas intermedias y todas las cifras que cita este ensayo en <code>outputs/cifras.json</code>. Tarda alrededor de un minuto. Después, <code>python src/publicar.py</code> arma la versión web del ensayo.</p>
+
+<h2 id="referencias">Referencias</h2>
+<ul>
+<li>Borges, J. L. (1946). Del rigor en la ciencia. En <em>Historia universal de la infamia</em> (ed. 1954). Emecé.</li>
+<li>Borges, J. L. (1952). El idioma analítico de John Wilkins. En <em>Otras inquisiciones</em>. Sur.</li>
+<li>Bran, A. M., Stadler, P. F., Jost, J., &amp; Restrepo, G. (2023). The six stages of the convergence of the periodic system to its final structure. <em>Communications Chemistry</em>, 6. https://doi.org/10.1038/s42004-023-00883-9</li>
+<li>de Marcillac, P., Coron, N., Dambier, G., Leblanc, J., &amp; Moalic, J.-P. (2003). Experimental detection of α-particles from the radioactive decay of natural bismuth. <em>Nature</em>, 422, 876–878.</li>
+<li>Döbereiner, J. W. (1829). Versuch zu einer Gruppirung der elementaren Stoffe nach ihrer Analogie. <em>Annalen der Physik und Chemie</em>, 15, 301–307.</li>
+<li>Facco, E., d'Errico, M., Rodriguez, A., &amp; Laio, A. (2017). Estimating the intrinsic dimension of datasets by a minimal neighborhood information. <em>Scientific Reports</em>, 7, 12140.</li>
+<li>Glawe, H., Sanna, A., Gross, E. K. U., &amp; Marques, M. A. L. (2016). The optimal one dimensional periodic table: a modified Pettifor chemical scale from data mining. <em>New Journal of Physics</em>, 18, 093011. https://doi.org/10.1088/1367-2630/18/9/093011</li>
+<li>Goeppert Mayer, M. (1949). On closed shells in nuclei. II. <em>Physical Review</em>, 75, 1969–1970.</li>
+<li>Goldschmidt, V. M. (1937). The principles of distribution of chemical elements in minerals and rocks. <em>Journal of the Chemical Society</em>, 655–673.</li>
+<li>Haxel, O., Jensen, J. H. D., &amp; Suess, H. E. (1949). On the "magic numbers" in nuclear structure. <em>Physical Review</em>, 75, 1766.</li>
+<li>Hubert, L., &amp; Arabie, P. (1985). Comparing partitions. <em>Journal of Classification</em>, 2, 193–218.</li>
+<li>Janet, C. (1928). <em>La classification hélicoïdale des éléments chimiques</em>. Beauvais.</li>
+<li>Leal, W., &amp; Restrepo, G. (2019). Formal structure of periodic system of elements. <em>Proceedings of the Royal Society A</em>, 475, 20180581. https://doi.org/10.1098/rspa.2018.0581</li>
+<li>Mazurs, E. G. (1974). <em>Graphic Representations of the Periodic System During One Hundred Years</em>. University of Alabama Press.</li>
+<li>McInnes, L., Healy, J., &amp; Melville, J. (2018). UMAP: Uniform Manifold Approximation and Projection for dimension reduction. arXiv:1802.03426.</li>
+<li>Mentel, Ł. <em>mendeleev — A Python resource for properties of chemical elements, ions and isotopes</em> (versión 1.4.0). https://github.com/lmmentel/mendeleev</li>
+<li>Pershina, V. (2020). Relativistic effects on the electronic structure of the heaviest elements. Is the Periodic Table endless? <em>Comptes Rendus Chimie</em>, 23(3), 255–265. https://doi.org/10.5802/crchim.25</li>
+<li>Pettifor, D. G. (1984). A chemical scale for crystal-structure maps. <em>Solid State Communications</em>, 51(1), 31–34.</li>
+<li>Rahm, M., Cammi, R., Ashcroft, N. W., &amp; Hoffmann, R. (2019). Squeezing all elements in the periodic table: electron configuration and electronegativity of the atoms under compression. <em>Journal of the American Chemical Society</em>, 141(26), 10253–10271. https://doi.org/10.1021/jacs.9b02634</li>
+<li>Rayner-Canham, G. (2012). Periodic patterns: the Group (n) and Group (n + 10) linkage. <em>Foundations of Chemistry</em>. https://doi.org/10.1007/s10698-012-9169-6</li>
+<li>Rayner-Canham, G., &amp; Oldford, M. (2007). The chemical "knight's move" relationship: what is its significance? <em>Foundations of Chemistry</em>, 9(2), 119–125. https://doi.org/10.1007/s10698-007-9034-1</li>
+<li>Scerri, E. (2020). <em>The Periodic Table: Its Story and Its Significance</em> (2.ª ed.). Oxford University Press.</li>
+<li>Scerri, E. (2021). Provisional report on discussions on group 3 of the periodic table. <em>Chemistry International</em>, 43(1), 31–34. https://doi.org/10.1515/ci-2021-0115</li>
+<li>Seaborg, G. T. (1991). <em>Origin of the Actinide Concept</em>. Lawrence Berkeley Laboratory (informe técnico).</li>
+<li>Wittgenstein, L. (1953). <em>Philosophische Untersuchungen / Investigaciones filosóficas</em>, §66–67. Blackwell.</li>
+<li>Zhou, Q., Tang, P., Liu, S., Pan, J., Yan, Q., &amp; Zhang, S.-C. (2018). Learning atoms for materials discovery. <em>Proceedings of the National Academy of Sciences</em>, 115(28), E6411–E6417. https://doi.org/10.1073/pnas.1801181115</li>
+</ul>
+</article>
+<footer>
+  © 2026 Alejandro Vázquez. Datos: biblioteca <i>mendeleev</i> 1.4.0, con tres correcciones documentadas en el capítulo II.
+  Figuras y mapa interactivo de elaboración propia. <a href="mapa/">Mapa interactivo</a>.
+</footer>
+</div>
+</body>
+</html>
