@@ -18,4 +18,4 @@ Si eliges otro nombre de carpeta, cambia `URL_SITIO` en `src/publicar.py` y vuel
 | `mapa/index.html` | El mapa interactivo (enlazado de ida y vuelta con el ensayo) |
 | `figuras/` | Las 13 figuras del ensayo |
 
-Generado el 2026-12-05 con `src/publicar.py` a partir de `2026-12-05_tabla-periodica-alternativa_ensayo.md`.
+Generado el 2026-12-06 con `src/publicar.py` a partir de `2026-12-05_tabla-periodica-alternativa_ensayo.md`.
