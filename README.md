@@ -1,21 +1,25 @@
 # Versión web: ¿Hay otra tabla periódica?
 
-Esta carpeta está lista para GitHub Pages. No necesita compilarse ni instalar nada.
+Esta carpeta es un paso intermedio: no se copia a mano al repo.
 
-## Cómo publicarla
+## Cómo se publica
 
-1. Copia **todo el contenido** de esta carpeta a una carpeta nueva de tu repositorio del sitio, por ejemplo `tabla-periodica/`.
-2. Haz commit y push.
-3. El ensayo quedará en `https://alex-vazquez73.github.io/tabla-periodica/` y el mapa en `https://alex-vazquez73.github.io/tabla-periodica/mapa/`.
+Desde el 2026-12-06, `https://alex-vazquez73.github.io/tabla-periodica/` abre la **app de lectura** y este ensayo de corrido vive en `https://alex-vazquez73.github.io/tabla-periodica/texto/`. Copiar esta carpeta al repo pondría el ensayo en la portada y borraría la app.
 
-Si eliges otro nombre de carpeta, cambia `URL_SITIO` en `src/publicar.py` y vuelve a correr `python src/publicar.py`: esa dirección solo se usa para la vista previa al compartir el enlace en redes sociales.
+Se publica desde `Publicados/`:
+
+```bash
+python3 publicar.py --push "qué cambió"
+```
+
+Ese script corre `src/publicar.py`, construye la app y copia todo al clon del repo (`~/Sitio/tabla-periodica`). El mapa queda en `https://alex-vazquez73.github.io/tabla-periodica/mapa/`.
 
 ## Qué hay aquí
 
-| Archivo | Qué es |
-|---|---|
-| `index.html` | El ensayo completo, con índice y figuras |
-| `mapa/index.html` | El mapa interactivo (enlazado de ida y vuelta con el ensayo) |
-| `figuras/` | Las 13 figuras del ensayo |
+| Archivo | Qué es | En el sitio |
+|---|---|---|
+| `index.html` | El ensayo completo, con índice y figuras | `texto/` |
+| `mapa/index.html` | El mapa interactivo (su «← Leer el ensayo completo» lleva a la app) | `mapa/` |
+| `figuras/` | Las 13 figuras del ensayo | `figuras/` |
 
-Generado el 2026-12-06 con `src/publicar.py` a partir de `2026-12-05_tabla-periodica-alternativa_ensayo.md`.
+Generado el 2026-12-22 con `src/publicar.py` a partir de `2026-12-05_tabla-periodica-alternativa_ensayo.md`.
